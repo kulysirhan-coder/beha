@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#ffb6d9;
+    overflow:hidden;
+    width:100vw;
+    height:100vh;
+}
+
+.container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+h1{
+    font-size:34px;
+    color:white;
+    text-align:center;
+    margin-bottom:40px;
+    text-shadow:2px 2px 8px rgba(0,0,0,.2);
+}
+
+.buttons{
+    display:flex;
+    gap:20px;
+}
+
+button{
+    width:120px;
+    height:55px;
+    border:none;
+    border-radius:20px;
+    font-size:22px;
+    cursor:pointer;
+    transition:.15s;
+}
+
+#yes{
+    background:#ff3d7f;
+    color:white;
+}
+
+#no{
+    background:white;
+    color:#ff3d7f;
+    position:absolute;
+}
+
+#result{
+    display:none;
+    color:white;
+    font-size:34px;
+    text-align:center;
+    padding:20px;
+    text-shadow:2px 2px 8px rgba(0,0,0,.2);
+}
+
+.heart{
+    position:fixed;
+    top:-40px;
+    font-size:30px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="questionBlock">
+
+        <h1>Ты меня любишь? ❤️</h1>
+
+        <div class="buttons">
+            <button id="yes">Да</button>
+        </div>
+
+    </div>
+
+    <button id="no">Нет</button>
+
+    <div id="result">
+        ❤️<br><br>
+        Я так и знал!<br>
+        Я тоже люблю тебя
+    </div>
+
+</div>
+
+<script>
+
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const question=document.getElementById("questionBlock");
+const result=document.getElementById("result");
+
+function moveButton(){
+
+    const maxX=window.innerWidth-noBtn.offsetWidth;
+    const maxY=window.innerHeight-noBtn.offsetHeight;
+
+    const x=Math.random()*maxX;
+    const y=Math.random()*maxY;
+
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+}
+
+moveButton();
+
+noBtn.addEventListener("mouseenter",moveButton);
+noBtn.addEventListener("touchstart",function(e){
+    e.preventDefault();
+    moveButton();
+});
+noBtn.addEventListener("click",function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+yesBtn.addEventListener("click",function(){
+
+    question.style.display="none";
+    noBtn.style.display="none";
+
+    result.style.display="block";
+
+    createHearts();
+
+});
+
+function createHearts(){
+
+    setInterval(()=>{
+
+        const heart=document.createElement("div");
+
+        heart.className="heart";
+        heart.innerHTML=["❤️","💖","💕","💗","💘"][Math.floor(Math.random()*5)];
+
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(3+Math.random()*3)+"s";
+        heart.style.fontSize=(20+Math.random()*25)+"px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },6000);
+
+    },180);
+
+}
+
+</script>
+
+</body>
+</html>
